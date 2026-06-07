@@ -1,3 +1,6 @@
+
+raw
+Index · HTML
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -7,17 +10,17 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
+ 
 <!-- PROGRESS -->
 <div id="progressLine"><div id="progressFill"></div></div>
-
+ 
 <!-- FLASH -->
 <div id="flash"></div>
 <div id="transition"></div>
-
+ 
 <!-- ══════════════ INTRO ══════════════ -->
 <div id="intro">
-
+ 
   <!-- Header -->
   <div class="intro-subheader">
     <div class="intro-subheader-left">
@@ -29,17 +32,17 @@
       <div class="intro-status-pill">SESIÓN CIFRADA</div>
     </div>
   </div>
-
+ 
   <!-- Main -->
   <div class="intro-main">
     <div class="intro-left">
-
+ 
       <div>
         <div class="intro-form-title">Formulario de identificación</div>
         <div class="intro-form-heading">Verificación de identidad<br>y registro de datos personales</div>
         <div class="intro-form-ref">MODELO ADS-CI-2026 · Ref. RD 1553/2005</div>
       </div>
-
+ 
       <div class="intro-field-group">
         <div class="intro-field">
           <div class="intro-field-label">Tipo de trámite</div>
@@ -62,17 +65,17 @@
           <div class="intro-field-val mono" id="introDate">—</div>
         </div>
       </div>
-
+ 
     </div>
-
+ 
     <div class="intro-right">
       <div class="intro-right-title">Condiciones de acceso</div>
-
+ 
       <div class="intro-access-box">
         <div class="intro-access-icon">→</div>
         <div class="intro-access-text">La cumplimentación correcta de este formulario otorga <strong>acceso completo a la exposición</strong> y al archivo de interrelaciones asociado a su perfil.</div>
       </div>
-
+ 
       <div class="intro-step">
         <div class="intro-step-num">01</div>
         <div class="intro-step-text">Cada campo tiene un <strong>tiempo limitado</strong> de respuesta.</div>
@@ -87,7 +90,7 @@
       </div>
     </div>
   </div>
-
+ 
   <!-- Footer -->
   <div class="intro-footer">
     <div class="intro-foot-left">
@@ -95,21 +98,21 @@
     </div>
     <button id="startBtn">INICIAR TRÁMITE →</button>
   </div>
-
+ 
 </div>
-
+ 
 <!-- ══════════════ MAIN APP ══════════════ -->
 <div id="stage">
-
+ 
   <!-- QUESTION CARD (center) -->
   <div id="questionCard">
     <div class="qc-top">
       <div class="qc-code" id="qcCode">CAMPO 01 / 28</div>
       <div class="qc-cat" id="qcCat">ORIGEN</div>
     </div>
-
+ 
     <div id="questionText">País de nacimiento</div>
-
+ 
     <div class="qc-timer">
       <div id="countdownRing">
         <svg width="64" height="64" viewBox="0 0 64 64">
@@ -123,26 +126,26 @@
         <div class="timer-msg">Responde antes de que expire el tiempo</div>
       </div>
     </div>
-
+ 
     <div id="inputWrap"></div>
     <div id="validMsg"></div>
-
+ 
     <div class="qc-bottom">
       <button id="submitBtn">REGISTRAR →</button>
     </div>
   </div>
-
+ 
   <div id="dotNav"></div>
-
+ 
 </div>
-
+ 
 <!-- ══════════════ ACCESS DENIED ══════════════ -->
 <div id="deniedScreen">
   <div class="denied-topbar">
     <div class="denied-topbar-ref">REF. ADS-2026-ES-0001 · UNIDAD AHDI</div>
     <div class="denied-topbar-status">● ERR-TIMEOUT</div>
   </div>
-
+ 
   <div class="denied-main">
     <!-- LEFT -->
     <div class="denied-left">
@@ -157,20 +160,20 @@
         <div class="denied-name-val">Tiempo de respuesta agotado</div>
       </div>
     </div>
-
+ 
     <!-- RIGHT — collected data -->
     <div class="denied-right">
       <div class="denied-data-title">DATOS REGISTRADOS</div>
       <div id="deniedDataList"></div>
     </div>
   </div>
-
+ 
   <div class="denied-footer">
     <div class="denied-footer-ref">ADS-2026-ES-0001 · Av. de Pedro Díez, 3, Carabanchel, 28019 Madrid · Redirigiendo en <span id="deniedCountdown">20</span>s</div>
     <button id="restartBtn">INICIAR NUEVO TRÁMITE →</button>
   </div>
 </div>
-
+ 
 <!-- ══════════════ FINAL ══════════════ -->
 <div id="finalScreen">
   <div id="topbar" style="position:static;padding:0 0 20px;">
@@ -199,7 +202,7 @@
   </div>
   <div class="final-footer-txt">08.06.26 · AV. DE PEDRO DÍEZ, 3, CARABANCHEL, 28019 MADRID</div>
 </div>
-
+ 
   <script src="script.js"></script>
 </body>
 </html>

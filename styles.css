@@ -1,17 +1,17 @@
     :root { --bg:#000; --ink:#fff; --faint:rgba(255,255,255,.12); }
     * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
-
+ 
     html, body {
       width:100%; height:100%;
       background:#000; color:#fff;
       font-family:"Helvetica Neue", Helvetica, Arial, sans-serif;
       overflow:hidden; touch-action:manipulation;
     }
-
+ 
     /* ── PROGRESS ── */
     #progressLine { position:fixed; top:0; left:0; right:0; height:1px; background:rgba(255,255,255,.15); z-index:40; }
     #progressFill { height:100%; background:#fff; width:0%; transition:width .5s ease; }
-
+ 
     /* ── STAGE ── */
     #stage {
       position:fixed; inset:0;
@@ -19,7 +19,7 @@
       opacity:0; pointer-events:none; transition:opacity .5s;
     }
     #stage.visible { opacity:1; pointer-events:all; }
-
+ 
     /* ── QUESTION CARD ── */
     #questionCard {
       border:1px solid #fff; background:#000;
@@ -30,12 +30,12 @@
     .qc-top { display:flex; justify-content:space-between; align-items:flex-start; }
     .qc-code { font-size:14px; letter-spacing:.16em; color:#fff; }
     .qc-cat  { font-size:14px; letter-spacing:.1em; color:#fff; border:1px solid rgba(255,255,255,.5); padding:4px 9px; }
-
+ 
     #questionText {
       font-size:32px; font-weight:300; letter-spacing:-.01em;
       color:#fff; line-height:1.2;
     }
-
+ 
     /* countdown */
     .qc-timer { display:flex; align-items:center; gap:16px; }
     #countdownRing { position:relative; width:64px; height:64px; flex-shrink:0; }
@@ -56,7 +56,7 @@
     .timer-info  { display:flex; flex-direction:column; gap:5px; }
     .timer-label { font-size:14px; letter-spacing:.14em; color:#fff; text-transform:uppercase; }
     .timer-msg   { font-size:14px; color:#fff; line-height:1.5; }
-
+ 
     /* inputs */
     #inputWrap { display:flex; flex-direction:column; gap:12px; }
     .q-input {
@@ -72,9 +72,9 @@
     .q-input::placeholder { color:rgba(255,255,255,.25); font-size:17px; letter-spacing:.08em; }
     .q-input.error { animation:shake .25s ease; }
     @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
-
+ 
     #validMsg { font-size:14px; letter-spacing:.08em; color:#fff; min-height:16px; }
-
+ 
     /* options */
     .q-options { display:flex; gap:6px; flex-wrap:wrap; }
     .q-option {
@@ -86,7 +86,7 @@
       transition:background .15s, color .15s;
     }
     .q-option.selected { background:#fff; color:#000; border-color:#fff; }
-
+ 
     /* camera */
     #cameraWrap { display:flex; flex-direction:column; gap:12px; }
     #cameraVideo {
@@ -111,7 +111,7 @@
     #cameraBtn:active, #captureBtnEl:active { background:#fff; color:#000; }
     #captureBtnEl { border-color:#fff; }
     #cameraStatus { font-size:14px; letter-spacing:.1em; color:#fff; }
-
+ 
     /* submit */
     .qc-bottom { display:flex; justify-content:flex-end; }
     #submitBtn {
@@ -123,7 +123,7 @@
     }
     #submitBtn:hover, #submitBtn:active { background:#fff; color:#000; }
     #submitBtn:disabled { opacity:.3; cursor:not-allowed; }
-
+ 
     /* ── DOT NAV ── */
     #dotNav {
       position:fixed; left:26px; bottom:26px; right:26px;
@@ -139,7 +139,7 @@
     }
     .dot.done    { border-color:#fff; color:#fff; }
     .dot.current { background:#fff; color:#000; border-color:#fff; }
-
+ 
     /* ── INTRO ── */
     #intro {
       position:fixed; inset:0; background:#000;
@@ -190,30 +190,30 @@
       padding:16px 40px; cursor:pointer; transition:background .2s, color .2s; white-space:nowrap;
     }
     #startBtn:hover, #startBtn:active { background:#fff; color:#000; }
-
+ 
     /* ── DENIED ── */
     #deniedScreen { position:fixed; inset:0; background:#000; display:none; flex-direction:column; z-index:300; padding:28px; }
     #deniedScreen.show { display:flex; }
     .denied-topbar { display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid rgba(255,255,255,.2); padding-bottom:14px; margin-bottom:0; flex-shrink:0; }
     .denied-topbar-ref { font-size:14px; letter-spacing:.12em; color:#fff; }
     .denied-topbar-status { font-size:14px; letter-spacing:.12em; color:#fff; border:1px solid #fff; padding:5px 12px; }
-
+ 
     .denied-main { flex:1; display:grid; grid-template-columns:1fr 1fr; gap:1px; background:rgba(255,255,255,.15); margin-top:20px; overflow:hidden; }
     .denied-left { background:#000; padding:32px 32px; display:flex; flex-direction:column; justify-content:center; gap:24px; }
     .denied-right { background:#000; padding:24px 28px; display:flex; flex-direction:column; gap:0; overflow-y:auto; }
-
+ 
     .denied-label { font-size:14px; letter-spacing:.16em; color:#fff; }
     .denied-title { font-size:16px; font-weight:400; letter-spacing:.14em; color:#fff; line-height:1.5; border:1px solid #fff; padding:20px 24px; }
     .denied-name-row { display:flex; flex-direction:column; gap:5px; }
     .denied-name-label { font-size:14px; letter-spacing:.12em; color:#fff; }
     .denied-name-val   { font-size:16px; letter-spacing:.06em; color:#fff; }
-
+ 
     .denied-data-title { font-size:14px; letter-spacing:.14em; color:#fff; margin-bottom:12px; flex-shrink:0; }
     .denied-data-row { display:flex; border-bottom:1px solid rgba(255,255,255,.12); padding:9px 0; gap:12px; }
     .denied-data-label { font-size:13px; letter-spacing:.08em; color:#fff; width:160px; flex-shrink:0; }
     .denied-data-val   { font-size:13px; letter-spacing:.04em; color:#fff; flex:1; word-break:break-all; }
     .denied-no-data    { font-size:14px; letter-spacing:.1em; color:#fff; margin-top:16px; }
-
+ 
     .denied-footer { border-top:1px solid rgba(255,255,255,.2); padding-top:16px; margin-top:20px; display:flex; align-items:center; justify-content:space-between; flex-shrink:0; }
     .denied-footer-ref { font-size:14px; letter-spacing:.1em; color:#fff; }
     #restartBtn {
@@ -223,7 +223,7 @@
       padding:15px 32px; cursor:pointer; transition:background .2s, color .2s;
     }
     #restartBtn:hover, #restartBtn:active { background:#fff; color:#000; }
-
+ 
     /* ── FINAL ── */
     #finalScreen { position:fixed; inset:0; background:#000; display:none; padding:28px; z-index:300; }
     #finalScreen.show { display:block; }
@@ -236,9 +236,8 @@
     .final-val   { font-size:38px; font-weight:200; color:#fff; letter-spacing:-.02em; }
     .final-text  { font-size:16px; line-height:1.8; color:#fff; }
     .final-footer-txt { margin-top:18px; font-size:14px; letter-spacing:.1em; color:#fff; }
-
+ 
     /* ── FLASH / TRANSITION ── */
     #flash { position:fixed; inset:0; background:#fff; z-index:500; opacity:0; pointer-events:none; transition:opacity .08s; }
     #flash.show { opacity:1; }
     #transition { position:fixed; inset:0; background:#000; z-index:400; opacity:0; pointer-events:none; }
-</style>

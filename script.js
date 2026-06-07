@@ -8,38 +8,58 @@ if (dateEl) {
 
 // ══════════════════════════════════════════
 const QUESTIONS = [
-  // NIVEL 1 — 20s
-  { id:1,  text:"País de nacimiento",          type:"text",    ph:"Ej: España",                      time:20, level:1, cat:"ORIGEN",          validate:"country" },
-  { id:2,  text:"País de residencia",           type:"text",    ph:"Ej: España",                      time:20, level:1, cat:"ORIGEN",          validate:"country" },
+  // 1. Nombre y Apellidos
   { id:3,  text:"Nombre y Apellidos",           type:"text",    ph:"Nombre Apellido Apellido",         time:20, level:1, cat:"IDENTIDAD",       validate:"fullname" },
-  { id:4,  text:"Sexo",                         type:"options", opts:["HOMBRE","MUJER","OTRO","PREFIERO NO DECIR"], time:20, level:1, cat:"IDENTIDAD",  validate:"option" },
-  { id:5,  text:"Estudios",                     type:"options", opts:["SIN ESTUDIOS","PRIMARIA","SECUNDARIA","UNIVERSIDAD","POSGRADO"], time:20, level:1, cat:"PERFIL", validate:"option" },
-  { id:6,  text:"Instagram",                    type:"text",    ph:"@usuario",                        time:20, level:1, cat:"HUELLA DIGITAL",  validate:"instagram" },
-  // NIVEL 1-2 — 30s
+  // 2. Instagram
+  { id:6,  text:"Instagram",                    type:"text",    ph:"@usuario",                        time:20, level:1, cat:"HUELLA DIGITAL",  validate:"instagram", extraOption:"NO TENGO INSTAGRAM" },
+  // 3. Fecha de nacimiento
   { id:7,  text:"Fecha de nacimiento",          type:"text",    ph:"DD/MM/AAAA",                      time:30, level:1, cat:"IDENTIDAD",       validate:"date" },
-  { id:8,  text:"Provincia",                    type:"text",    ph:"Ej: Madrid",                      time:30, level:1, cat:"DOMICILIO",       validate:"province" },
-  { id:9,  text:"Código postal",                type:"text",    ph:"00000",                           time:30, level:2, cat:"DOMICILIO",       validate:"postalcode" },
-  { id:10, text:"Propietario o en alquiler",    type:"options", opts:["PROPIETARIO","ALQUILER","OTRA SITUACIÓN"], time:30, level:2, cat:"DOMICILIO", validate:"option" },
-  { id:11, text:"Calle de residencia",          type:"text",    ph:"C/ Nombre, número, piso",         time:30, level:2, cat:"DOMICILIO",       validate:"address" },
+  // 4. Sexo
+  { id:4,  text:"Sexo",                         type:"options", opts:["HOMBRE","MUJER","OTRO","PREFIERO NO DECIR"], time:20, level:1, cat:"IDENTIDAD",  validate:"option" },
+  // 5. Correo electrónico
   { id:12, text:"Correo electrónico",           type:"text",    ph:"correo@dominio.es",               time:30, level:2, cat:"HUELLA DIGITAL",  validate:"email" },
+  // 6. Número de teléfono
   { id:13, text:"Número de teléfono",           type:"text",    ph:"+34 000 000 000",                 time:30, level:2, cat:"HUELLA DIGITAL",  validate:"phone" },
+  // 7. Rostro
   { id:14, text:"Rostro",                       type:"camera",                                        time:30, level:2, cat:"BIOMETRÍA",       validate:"camera" },
-  // NIVEL 2 — 30s
-  { id:15, text:"Grupo sanguíneo",              type:"options", opts:["A+","A−","B+","B−","AB+","AB−","O+","O−"], time:30, level:2, cat:"BIOMETRÍA", validate:"option" },
+  // 8. Número de DNI / NIE / Pasaporte
   { id:16, text:"Número de DNI / NIE / Pasaporte", type:"text", ph:"00000000X",                      time:30, level:2, cat:"IDENTIDAD",       validate:"dni" },
-  { id:17, text:"Número de Seguridad Social",   type:"text",    ph:"00/00000000/00",                  time:30, level:2, cat:"ADMINISTRACIÓN",  validate:"nss" },
-  { id:18, text:"Nº de afiliación Seg. Social", type:"text",    ph:"000000000000",                   time:30, level:2, cat:"ADMINISTRACIÓN",  validate:"afiliacion" },
-  { id:19, text:"Matrícula del vehículo",       type:"text",    ph:"0000 AAA",                        time:40, level:2, cat:"MOVILIDAD",       validate:"matricula" },
+  // 9. País de nacimiento
+  { id:1,  text:"País de nacimiento",          type:"text",    ph:"Ej: España",                      time:20, level:1, cat:"ORIGEN",          validate:"country" },
+  // 10. País de residencia
+  { id:2,  text:"País de residencia",           type:"text",    ph:"Ej: España",                      time:20, level:1, cat:"ORIGEN",          validate:"country" },
+  // 11. Provincia
+  { id:8,  text:"Provincia",                    type:"text",    ph:"Ej: Madrid",                      time:30, level:1, cat:"DOMICILIO",       validate:"province" },
+  // 12. Calle de residencia
+  { id:11, text:"Calle de residencia",          type:"text",    ph:"C/ Nombre, número, piso",         time:30, level:2, cat:"DOMICILIO",       validate:"address" },
+  // 13. Código postal
+  { id:9,  text:"Código postal",                type:"text",    ph:"00000",                           time:30, level:2, cat:"DOMICILIO",       validate:"postalcode" },
+  // 14. Matrícula del vehículo
+  { id:19, text:"Matrícula del vehículo",       type:"text",    ph:"0000 AAA",                        time:40, level:2, cat:"MOVILIDAD",       validate:"matricula", extraOption:"NO TENGO VEHÍCULO" },
+  // 15. Propietario o en alquiler
+  { id:10, text:"Situación del domicilio",     type:"options", opts:["PROPIETARIO","ALQUILER","VIVO CON MIS PADRES"], time:30, level:2, cat:"DOMICILIO", validate:"option" },
+  // 16. Ingresos anuales aproximados
   { id:20, text:"Ingresos anuales aproximados", type:"text",    ph:"Ej: 24000",                       time:40, level:2, cat:"ECONOMÍA",        validate:"income" },
-  // NIVEL 3 — 40s
-  { id:21, text:"Cl@ve",                        type:"options", opts:["SÍ","NO"],                     time:40, level:3, cat:"IDENTIDAD DIGITAL", validate:"option" },
-  { id:22, text:"Certificado digital",          type:"options", opts:["SÍ","NO"],                     time:40, level:3, cat:"IDENTIDAD DIGITAL", validate:"option" },
-  { id:23, text:"IMEI del teléfono",            type:"text",    ph:"000000000000000",                 time:40, level:3, cat:"HUELLA DIGITAL",  validate:"imei" },
-  { id:24, text:"Contraseña del teléfono",      type:"text",    ph:"······",                          time:40, level:3, cat:"SEGURIDAD",       validate:"pin" },
-  { id:25, text:"IBAN",                         type:"text",    ph:"ES00 0000 0000 0000 0000 0000",   time:40, level:3, cat:"ECONOMÍA",        validate:"iban" },
+  // 17. Número de tarjeta
   { id:26, text:"Número de tarjeta",            type:"text",    ph:"0000 0000 0000 0000",             time:40, level:3, cat:"ECONOMÍA",        validate:"card" },
+  // 18. Fecha de caducidad de tarjeta
   { id:27, text:"Fecha de caducidad de tarjeta",type:"text",    ph:"MM/AA",                           time:40, level:3, cat:"ECONOMÍA",        validate:"cardexp" },
+  // 19. CVV de tarjeta de crédito
   { id:28, text:"CVV de tarjeta de crédito",    type:"text",    ph:"000",                             time:40, level:3, cat:"ECONOMÍA",        validate:"cvv" },
+  // 20. IBAN
+  { id:25, text:"IBAN",                         type:"text",    ph:"ES00 0000 0000 0000 0000 0000",   time:40, level:3, cat:"ECONOMÍA",        validate:"iban" },
+  // 21. Contraseña del teléfono
+  { id:24, text:"Contraseña del teléfono",      type:"text",    ph:"······",                          time:40, level:3, cat:"SEGURIDAD",       validate:"pin" },
+  // 22. IMEI del teléfono
+  { id:23, text:"IMEI del teléfono",            type:"text",    ph:"000000000000000",                 time:40, level:3, cat:"HUELLA DIGITAL",  validate:"imei" },
+  // 23. Número de Seguridad Social
+  { id:17, text:"Número de Seguridad Social",   type:"text",    ph:"00/00000000/00",                  time:30, level:2, cat:"ADMINISTRACIÓN",  validate:"nss" },
+  // 24. Nº de afiliación Seg. Social
+  { id:18, text:"Nº de afiliación Seg. Social", type:"text",    ph:"000000000000",                   time:30, level:2, cat:"ADMINISTRACIÓN",  validate:"afiliacion" },
+  // 25. Cl@ve
+  { id:21, text:"Cl@ve",                        type:"options", opts:["SÍ","NO"],                     time:40, level:3, cat:"IDENTIDAD DIGITAL", validate:"option" },
+  // 26. Certificado digital
+  { id:22, text:"Certificado digital",          type:"options", opts:["SÍ","NO"],                     time:40, level:3, cat:"IDENTIDAD DIGITAL", validate:"option" },
 ];
 
 // ══════════════════════════════════════════
@@ -69,6 +89,7 @@ const VALIDATORS = {
     return null;
   },
   instagram(v) {
+    if (v === "NO TENGO INSTAGRAM") return null;
     const clean = v.trim().replace(/^@/,'');
     if (clean.length < 1) return "Introduce tu usuario de Instagram";
     if (!/^[a-z0-9._]{1,30}$/i.test(clean)) return "Formato inválido: solo letras, números, puntos y guiones bajos";
@@ -132,6 +153,7 @@ const VALIDATORS = {
     return null;
   },
   matricula(v) {
+    if (v === "NO TENGO VEHÍCULO") return null;
     const clean = v.trim().toUpperCase().replace(/\s/g,'');
     if (/^\d{4}[BCDFGHJKLMNPRSTUVWXYZ]{3}$/.test(clean)) return null; // nueva
     if (/^[A-Z]{1,2}\d{4}[A-Z]{2}$/.test(clean)) return null; // histórica
@@ -280,6 +302,11 @@ function buildInput(q) {
   hasPhoto = false;
 
   if (q.type === 'text') {
+    const wrapper = document.createElement('div');
+    wrapper.style.display = 'flex';
+    wrapper.style.flexDirection = 'column';
+    wrapper.style.gap = '12px';
+
     const inp = document.createElement('input');
     inp.className   = 'q-input';
     inp.type        = q.id === 24 ? 'password' : 'text';
@@ -292,7 +319,29 @@ function buildInput(q) {
       validMsg.className   = '';
       inp.classList.remove('error');
     });
-    inputWrap.appendChild(inp);
+    wrapper.appendChild(inp);
+
+    // Add extra option button if exists
+    if (q.extraOption) {
+      const btnWrap = document.createElement('div');
+      btnWrap.style.display = 'flex';
+      btnWrap.style.gap = '6px';
+      
+      const optBtn = document.createElement('button');
+      optBtn.className = 'q-option';
+      optBtn.textContent = q.extraOption;
+      optBtn.addEventListener('click', () => {
+        inp.value = q.extraOption;
+        selectedOption = q.extraOption;
+        optBtn.classList.add('selected');
+        validMsg.textContent = '';
+        validMsg.className = '';
+      });
+      btnWrap.appendChild(optBtn);
+      wrapper.appendChild(btnWrap);
+    }
+
+    inputWrap.appendChild(wrapper);
     setTimeout(() => inp.focus(), 150);
 
   } else if (q.type === 'options') {
