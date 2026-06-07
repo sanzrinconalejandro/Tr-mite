@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>PD-SCI: AHDI › API (ADS)-2026-ES-0001</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- PROGRESS -->
+<div id="progressLine"><div id="progressFill"></div></div>
+
+<!-- FLASH -->
+<div id="flash"></div>
+<div id="transition"></div>
+
+<!-- ══════════════ INTRO ══════════════ -->
+<div id="intro">
+
+  <!-- Header -->
+  <div class="intro-subheader">
+    <div class="intro-subheader-left">
+      <div class="intro-subheader-code">REF. ADS-2026-ES-0001 · UNIDAD AHDI</div>
+      <div class="intro-subheader-title">SISTEMA DE VERIFICACIÓN E IDENTIFICACIÓN</div>
+    </div>
+    <div class="intro-subheader-right">
+      <div class="intro-status-pill active">● SISTEMA ACTIVO</div>
+      <div class="intro-status-pill">SESIÓN CIFRADA</div>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <div class="intro-main">
+    <div class="intro-left">
+
+      <div>
+        <div class="intro-form-title">Formulario de identificación</div>
+        <div class="intro-form-heading">Verificación de identidad<br>y registro de datos personales</div>
+        <div class="intro-form-ref">MODELO ADS-CI-2026 · Ref. RD 1553/2005</div>
+      </div>
+
+      <div class="intro-field-group">
+        <div class="intro-field">
+          <div class="intro-field-label">Tipo de trámite</div>
+          <div class="intro-field-val">Verificación de identidad presencial</div>
+        </div>
+        <div class="intro-field">
+          <div class="intro-field-label">Nº de campos</div>
+          <div class="intro-field-val">28 identificadores obligatorios</div>
+        </div>
+        <div class="intro-field">
+          <div class="intro-field-label">Tiempo por campo</div>
+          <div class="intro-field-val">20 – 40 segundos</div>
+        </div>
+        <div class="intro-field">
+          <div class="intro-field-label">Referencia</div>
+          <div class="intro-field-val mono">ADS-2026-ES-0001</div>
+        </div>
+        <div class="intro-field">
+          <div class="intro-field-label">Fecha</div>
+          <div class="intro-field-val mono" id="introDate">—</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="intro-right">
+      <div class="intro-right-title">Condiciones de acceso</div>
+
+      <div class="intro-access-box">
+        <div class="intro-access-icon">→</div>
+        <div class="intro-access-text">La cumplimentación correcta de este formulario otorga <strong>acceso completo a la exposición</strong> y al archivo de interrelaciones asociado a su perfil.</div>
+      </div>
+
+      <div class="intro-step">
+        <div class="intro-step-num">01</div>
+        <div class="intro-step-text">Cada campo tiene un <strong>tiempo limitado</strong> de respuesta.</div>
+      </div>
+      <div class="intro-step">
+        <div class="intro-step-num">02</div>
+        <div class="intro-step-text">Solo se admiten datos en <strong>formato válido</strong>.</div>
+      </div>
+      <div class="intro-step">
+        <div class="intro-step-num">03</div>
+        <div class="intro-step-text">Si el tiempo se agota, <strong>el acceso queda denegado</strong>.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="intro-footer">
+    <div class="intro-foot-left">
+      ADS-2026-ES-0001 · Av. de Pedro Díez, 3, Carabanchel, 28019 Madrid
+    </div>
+    <button id="startBtn">INICIAR TRÁMITE →</button>
+  </div>
+
+</div>
+
+<!-- ══════════════ MAIN APP ══════════════ -->
+<div id="stage">
+
+  <!-- QUESTION CARD (center) -->
+  <div id="questionCard">
+    <div class="qc-top">
+      <div class="qc-code" id="qcCode">CAMPO 01 / 28</div>
+      <div class="qc-cat" id="qcCat">ORIGEN</div>
+    </div>
+
+    <div id="questionText">País de nacimiento</div>
+
+    <div class="qc-timer">
+      <div id="countdownRing">
+        <svg width="64" height="64" viewBox="0 0 64 64">
+          <circle class="ring-bg"  cx="32" cy="32" r="28"/>
+          <circle class="ring-fill" id="ringFill" cx="32" cy="32" r="28"/>
+        </svg>
+        <div id="countdownNum">20</div>
+      </div>
+      <div class="timer-info">
+        <div class="timer-label">Tiempo restante</div>
+        <div class="timer-msg">Responde antes de que expire el tiempo</div>
+      </div>
+    </div>
+
+    <div id="inputWrap"></div>
+    <div id="validMsg"></div>
+
+    <div class="qc-bottom">
+      <button id="submitBtn">REGISTRAR →</button>
+    </div>
+  </div>
+
+  <div id="dotNav"></div>
+
+</div>
+
+<!-- ══════════════ ACCESS DENIED ══════════════ -->
+<div id="deniedScreen">
+  <div class="denied-topbar">
+    <div class="denied-topbar-ref">REF. ADS-2026-ES-0001 · UNIDAD AHDI</div>
+    <div class="denied-topbar-status">● ERR-TIMEOUT</div>
+  </div>
+
+  <div class="denied-main">
+    <!-- LEFT -->
+    <div class="denied-left">
+      <div class="denied-label">ESTADO DEL TRÁMITE</div>
+      <div class="denied-title">ACCESO DENEGADO</div>
+      <div class="denied-name-row">
+        <div class="denied-name-label">SOLICITANTE</div>
+        <div class="denied-name-val" id="deniedName">—</div>
+      </div>
+      <div class="denied-name-row">
+        <div class="denied-name-label">MOTIVO</div>
+        <div class="denied-name-val">Tiempo de respuesta agotado</div>
+      </div>
+    </div>
+
+    <!-- RIGHT — collected data -->
+    <div class="denied-right">
+      <div class="denied-data-title">DATOS REGISTRADOS</div>
+      <div id="deniedDataList"></div>
+    </div>
+  </div>
+
+  <div class="denied-footer">
+    <div class="denied-footer-ref">ADS-2026-ES-0001 · Av. de Pedro Díez, 3, Carabanchel, 28019 Madrid · Redirigiendo en <span id="deniedCountdown">20</span>s</div>
+    <button id="restartBtn">INICIAR NUEVO TRÁMITE →</button>
+  </div>
+</div>
+
+<!-- ══════════════ FINAL ══════════════ -->
+<div id="finalScreen">
+  <div id="topbar" style="position:static;padding:0 0 20px;">
+    <div style="border:1px solid #fff;padding:10px 14px;display:inline-flex;flex-direction:column;gap:6px;">
+      <div style="font-size:16px;letter-spacing:.16em;color:#fff;">INTERRELACIONES / SISTEMA DE CODIFICACIÓN</div>
+      <div style="font-size:14px;letter-spacing:.1em;color:var(--muted);">CODIFICACIÓN COMPLETADA · ADS-2026-ES-0001</div>
+    </div>
+  </div>
+  <div class="final-grid">
+    <div class="final-cell">
+      <div class="final-label">CAMPOS REGISTRADOS</div>
+      <div class="final-val" id="finalAnswered">—</div>
+    </div>
+    <div class="final-cell">
+      <div class="final-label">CAMPOS OMITIDOS</div>
+      <div class="final-val" id="finalSkipped">—</div>
+    </div>
+    <div class="final-cell wide">
+      <div class="final-label">ESTADO DEL INDIVIDUO</div>
+      <div style="font-size:24px;font-weight:300;color:#fff;letter-spacing:-.01em;margin-top:4px;">CODIFICADO · ARCHIVO ACTIVO</div>
+    </div>
+    <div class="final-cell wide">
+      <div class="final-label">Nota</div>
+      <div class="final-text">La acumulación de tus identificadores construye una representación digital de tu identidad. Este archivo es ahora parte de la instalación <em>Interrelaciones</em>. La identidad contemporánea se construye a través de la acumulación de estos códigos.</div>
+    </div>
+  </div>
+  <div class="final-footer-txt">08.06.26 · AV. DE PEDRO DÍEZ, 3, CARABANCHEL, 28019 MADRID</div>
+</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
